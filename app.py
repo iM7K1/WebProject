@@ -153,9 +153,7 @@ def dashboard():
         "WHERE t.from_id=? OR t.to_id=? ORDER BY t.id DESC LIMIT 10", (user["id"], user["id"])
     ).fetchall()
     db.close()
-    rich_flag = "FLAG{money_printer_go_brrr}" if user["balance"] >= 1_000_000 and user["id"] != 1 else None
-    admin_flag = "FLAG{sqli_login_bypass_as_admin}" if user["id"] == 1 else None
-    return render_template("dashboard.html", user=user, txs=txs, rich_flag=rich_flag, admin_flag=admin_flag)
+    return render_template("dashboard.html", user=user, txs=txs)
 
 
 @app.route("/profile")

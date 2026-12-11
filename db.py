@@ -47,7 +47,7 @@ USERS = [
      "NB-ID-000001", "+1-555-0100", "victor.hale@nebulabank.test", "1 Nebula Plaza, Floor 40", "Metro City",
      "Branch Director", "NebulaBank", 42000, "Married", "1000000001", "NB00NEBU1000000001", 2500000.00,
      "4000123412340001", "09/29", "731", "9911", "What was the name of your first pet?", "Rex",
-     "Internal: master vault override code FLAG{idor_admin_profile_leak}. Do not share."),
+     "Internal: master vault override code NB-STAFF-OVERRIDE-7731. Do not share."),
     ("john", "john123", "customer", "John Carter", 34, "1992-06-14", "Male", "American",
      "NB-ID-104522", "+1-555-0134", "john.carter@mail.test", "22 Oak Street, Apt 4B", "Metro City",
      "Software Engineer", "Pixelforge Ltd", 7800, "Single", "1000000002", "NB00NEBU1000000002", 5200.50,
@@ -118,7 +118,7 @@ def init_db():
     )
     conn.executemany(
         "INSERT INTO vault_secrets (id,name,value) VALUES (?,?,?)",
-        [(1, "sqli_union_flag", "FLAG{union_select_into_the_vault}"),
+        [(1, "db_root_password", "NbVault!r00t_2026"),
          (2, "swift_api_key", "sk_live_nebula_9f8e7d6c5b4a")],
     )
     conn.commit()

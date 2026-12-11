@@ -1,7 +1,5 @@
 {% extends "base.html" %}{% block title %}Dashboard{% endblock %}
 {% block content %}
-{% if admin_flag %}<div class="flagbox">🏁 Welcome, administrator: {{ admin_flag }}</div>{% endif %}
-{% if rich_flag %}<div class="flagbox">🏁 You're a millionaire now: {{ rich_flag }}</div>{% endif %}
 <h2>Hello, {{ user.full_name }}</h2>
 <div class="grid3">
   <div class="card stat"><span>Available balance</span><b>${{ "{:,.2f}".format(user.balance) }}</b></div>
